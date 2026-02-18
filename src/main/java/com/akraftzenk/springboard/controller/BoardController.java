@@ -15,8 +15,17 @@ public class BoardController {
     private final BoardService boardService;
 
     @GetMapping(value = "/{boardId}")
-    public String index(@PathVariable String boardId) {
-        return "board_view.html";
+    public ResponseEntity<Board> getBoard(@PathVariable long boardId) {
+        Board board = boardService.findBoard(boardId);
+
+        if (board == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        // TODO: Authenticate the user, validate that they own the board.
+
+        // return this boards data
+        return ResponseEntity.ok(board);
     }
 
     public BoardController(BoardService boardService) {
@@ -27,5 +36,11 @@ public class BoardController {
     public ResponseEntity<Board> createBoard(@Valid @RequestBody BoardRequest request) {
         Board created = boardService.createBoard(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @DeleteMapping(value = "/{boardId}")
+    public ResponseEntity<Void> deleteBoard(@PathVariable long boardId) {
+        boardService.deleteBoard(boardId);
+        return ResponseEntity.noContent().build();
     }
 }
