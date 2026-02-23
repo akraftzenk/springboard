@@ -1,6 +1,7 @@
 package com.akraftzenk.springboard.controller;
 
 import com.akraftzenk.springboard.dto.request.BoardRequest;
+import com.akraftzenk.springboard.dto.request.UpdateBoardRequest;
 import com.akraftzenk.springboard.model.Board;
 import com.akraftzenk.springboard.service.BoardService;
 import jakarta.validation.Valid;
@@ -26,6 +27,16 @@ public class BoardController {
 
         // return this boards data
         return ResponseEntity.ok(board);
+    }
+
+    @PutMapping(value = "/{boardId}")
+    public ResponseEntity<Board> updateBoard(@PathVariable long boardId,
+                                             @Valid @RequestBody UpdateBoardRequest request) {
+
+        // TODO: Authenticate the user, validate that they own the board;
+
+        Board updated = boardService.updateBoard(boardId, request);
+        return ResponseEntity.ok(updated);
     }
 
     public BoardController(BoardService boardService) {
